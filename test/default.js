@@ -15,6 +15,7 @@ describe('Default', function () {
       }
     })
     uu.add('example.org')
+    uu.add('example.net', { link_selector: '> a:eq(1)' })
   })
 
   it('should process redirect', async () => {
@@ -34,6 +35,33 @@ describe('Default', function () {
 
     const result = await uu.expand('http://example.org/bar')
     assert.strictEqual(result, 'https://github.com/1')
+  })
+
+  it('should prefer a relative link selector over meta refresh', async () => {
+    const html = '<div><meta http-equiv="refresh" content="0; url=https://github.com/0">' +
+      '<a href="https://github.com/1"></a><a href=" https://github.com/2 "></a></div>'
+    nock('http://example.net')
+      .get('/links')
+      .reply(200, html, { 'content-type': 'text/html' })
+
+    assert.strictEqual(await uu.expand('http://example.net/links'), 'https://github.com/2')
+  })
+
+  it('should fall back to a top-level meta refresh when no link matches', async () => {
+    const html = '<meta http-equiv="refresh" content="0; url=https://github.com/1">'
+    nock('http://example.net')
+      .get('/meta')
+      .reply(200, html, { 'content-type': 'text/html' })
+
+    assert.strictEqual(await uu.expand('http://example.net/meta'), 'https://github.com/1')
+  })
+
+  it('should ignore plain text served as HTML', async () => {
+    nock('http://example.org')
+      .get('/text')
+      .reply(200, 'Please wait...', { 'content-type': 'text/html' })
+
+    assert.strictEqual(await uu.expand('http://example.org/text'), null)
   })
 
   it("should not process file if it's not html", async () => {
