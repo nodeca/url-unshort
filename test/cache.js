@@ -1,5 +1,6 @@
 'use strict'
 
+const { before, describe, it } = require('node:test')
 const assert = require('assert')
 
 describe('Cache', function () {

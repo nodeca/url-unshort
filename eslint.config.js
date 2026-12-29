@@ -9,15 +9,5 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2019
     }
-  },
-  {
-    files: ['test/**/*.js'],
-    languageOptions: {
-      globals: {
-        before: 'readonly',
-        describe: 'readonly',
-        it: 'readonly'
-      }
-    }
   }
 ]

@@ -1,5 +1,6 @@
 'use strict'
 
+const { describe, it } = require('node:test')
 const assert = require('assert')
 const read = require('fs').readFileSync
 const YAML = require('js-yaml')
@@ -7,7 +8,6 @@ const path = require('path')
 const punycode = require('punycode/')
 const URL = require('url').URL
 const uu = require('../')()
-const parallel = require('mocha.parallel')
 
 const urls = YAML.load(read(path.join(__dirname, 'services.yml'), 'utf8'))
 const domains = YAML.load(read(path.join(__dirname, '..', 'domains.yml'), 'utf8'))
@@ -44,13 +44,13 @@ describe('Services', function () {
     )
   })
 
-  parallel('ping services', function () {
+  describe('ping services', { concurrency: true }, function () {
     let links = Object.keys(urls)
 
     if (!checkAll) { links = links.slice(0, 1) }
 
     links.forEach(function (link) {
-      it(link, async () => {
+      it(link, { timeout: 60000 }, async () => {
         const result = await uu.expand(link)
         assert.strictEqual(result, urls[link])
       })

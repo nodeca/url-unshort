@@ -11,8 +11,8 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
-    "test": "npm run lint && mocha",
-    "test-all": "npm run lint && LINKS_CHECK=all mocha"
+    "test": "npm run lint && node --test",
+    "test-all": "npm run lint && LINKS_CHECK=all node --test"
   },
   "files": [
     "index.js",
@@ -31,13 +31,8 @@
   },
   "devDependencies": {
     "eslint": "^10.17.0",
-    "mocha": "^10.1.0",
-    "mocha.parallel": "^0.15.2",
     "neostandard": "^0.14.2",
     "nock": "^13.2.4"
-  },
-  "mocha": {
-    "timeout": 60000
   },
   "engines": {
     "node": ">=14"
