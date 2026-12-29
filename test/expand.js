@@ -30,7 +30,7 @@ const urls = {
   'http://example.org/rel2': '/foo',
 
   // invalid urls
-  'http://example.org/invalid_punycode': 'https://xn--/',
+  'http://example.org/invalid_punycode': 'https://xn--é/',
 
   // internationalized domain names
   'http://example.org/idn1': 'http://www.bücher.de/',

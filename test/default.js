@@ -76,7 +76,7 @@ describe('Default', function () {
   it('should treat invalid urls as fatal error', async () => {
     nock('http://example.org')
       .get('/invalid')
-      .reply(301, '', { location: 'http://xn--/1' })
+      .reply(301, '', { location: 'http://xn--é/1' })
 
     await assert.rejects(
       async () => uu.expand('http://example.org/invalid'),
