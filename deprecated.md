@@ -1,5 +1,9 @@
 List of outdated domains, removed from `domains.yml`.
 
+**0rz.tw**
+
+2026.12.30. Domain parked and listed for sale.
+
 **2.gp**
 
 Alias: 7.ly
@@ -17,6 +21,10 @@ Alias: 7.ly
 **budurl.me**
 
 2016.07.13. Become adware, old links removed.
+
+**chilp.it**
+
+2026.12.30. [Service shut down](https://blog.chilp.com/2024/03/20/statim-finis/) in 2024.
 
 **fur.ly**
 
@@ -89,6 +97,10 @@ Alias: 7.ly
 **trim.li**
 
 2021.11.30. Not working.
+
+**tw.gs**
+
+2026.12.30. Domain no longer resolves.
 
 **url.az**
 

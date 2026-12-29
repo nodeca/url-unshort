@@ -191,8 +191,8 @@ uu.add('notlong.com', {
   match: '^(https?:)//[a-zA-Z0-9_-]+[.]notlong[.]com/'
 })
 
-uu.add('tw.gs', {
-  link_selector: '#lurllink > a'
+uu.add('v.gd', {
+  link_selector: '.biglink'
 })
 ```
 

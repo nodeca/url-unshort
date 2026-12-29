@@ -2,7 +2,6 @@
 # The list of domains handled by internal rules
 #
 
-- 0rz.tw
 - alturl.com
 - amzn.to
 - bit.do
@@ -11,7 +10,6 @@
       bcool.bz, detne.ws, digs.by, drudge.tw, emu.sc, go72.de, got.cr, j.mp,
       j-tv.me, hnnng.de, s.htc.com, kon.gg, livesi.de, perez.ly, rol.st,
       scr.bi, theatln.tc, tgr.ph, trib.in, utsd.us, yhoo.it ]
-- chilp.it
 - clck.ru
 - cort.as
 - cutt.us
@@ -19,6 +17,8 @@
 - fave.co
 - flic.kr
 - goo.gl
+# Rough pre-filter only, exact hostname is checked in `validate()`,
+# see lib/providers/google.com.js
 - google.com:
     match: '^(https?:)//(www[.])?google([.]\w+)([.]\w+)?/'
 - is.gd
@@ -36,9 +36,6 @@
 - tinyurl.com
 - tmblr.co:
     aliases: [ tumblr.com ]
-# 2022.10.22 Shows DB Error
-- tw.gs:
-    link_selector: '#lurllink > a'
 # 2021.11.30 Unstable, but works.
 - url.ie
 - v.gd:
