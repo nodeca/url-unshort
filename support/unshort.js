@@ -2,8 +2,6 @@
 
 'use strict'
 
-/* eslint-disable no-console */
-
 const params = process.argv.slice(2)
 
 if (!params.length) {

@@ -10,7 +10,7 @@
   "repository": "nodeca/url-unshort",
   "license": "MIT",
   "scripts": {
-    "lint": "standardx -v .",
+    "lint": "eslint .",
     "test": "npm run lint && mocha",
     "test-all": "npm run lint && LINKS_CHECK=all mocha"
   },
@@ -30,10 +30,11 @@
     "punycode": "^2.0.1"
   },
   "devDependencies": {
+    "eslint": "^10.17.0",
     "mocha": "^10.1.0",
     "mocha.parallel": "^0.15.2",
-    "nock": "^13.2.4",
-    "standardx": "^7.0.0"
+    "neostandard": "^0.14.2",
+    "nock": "^13.2.4"
   },
   "mocha": {
     "timeout": 60000

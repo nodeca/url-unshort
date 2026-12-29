@@ -1,7 +1,5 @@
 'use strict'
 
-/* eslint-env mocha */
-
 const assert = require('assert')
 const nock = require('nock')
 const { isErrorFatal } = require('../')

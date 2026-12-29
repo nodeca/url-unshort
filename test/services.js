@@ -1,7 +1,5 @@
 'use strict'
 
-/* eslint-env mocha */
-
 const assert = require('assert')
 const read = require('fs').readFileSync
 const YAML = require('js-yaml')
