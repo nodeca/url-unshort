@@ -44,6 +44,6 @@
 - vk.com:
     aliases: [ vkontakte.ru ]
 - vurl.com:
-    link_selector: '.padder a:nth-child(3)'
+    link_selector: 'a.button:not(.wb)'
 - wp.me
 - xurl.es
