@@ -52,6 +52,24 @@ describe('Expand', function () {
     })
   })
 
+  it('should reject invalid domains and aliases without registering them', async () => {
+    const instance = require('../')()
+    const fetch = () => 'https://github.com/'
+
+    assert.throws(
+      () => instance.add(['example.org', 'example.org:8080'], { fetch }),
+      { name: 'TypeError', message: 'Invalid domain: example.org:8080' }
+    )
+    assert.throws(
+      () => instance.add('example.org', { aliases: ['bad alias'], fetch }),
+      { name: 'TypeError', message: 'Invalid domain: bad alias' }
+    )
+
+    instance.add('bücher.de', { fetch })
+    assert.strictEqual(await instance.expand('https://example.org/'), null)
+    assert.strictEqual(await instance.expand('https://bücher.de/'), 'https://github.com/')
+  })
+
   it('should expand regular url via Promise', async () => {
     result = await uu.expand('http://example.org/regular')
     assert.strictEqual(result, 'https://github.com/')

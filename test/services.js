@@ -5,8 +5,7 @@ const assert = require('assert')
 const read = require('fs').readFileSync
 const YAML = require('js-yaml')
 const path = require('path')
-const punycode = require('punycode/')
-const URL = require('url').URL
+const { URL, domainToUnicode } = require('url')
 const uu = require('../')()
 
 const urls = YAML.load(read(path.join(__dirname, 'services.yml'), 'utf8'))
@@ -39,8 +38,8 @@ describe('Services', function () {
     })
 
     assert.deepStrictEqual(
-      expected.map(truncateDomain).map(punycode.toUnicode).sort(),
-      actual.map(truncateDomain).map(punycode.toUnicode).sort()
+      expected.map(truncateDomain).map(domainToUnicode).sort(),
+      actual.map(truncateDomain).map(domainToUnicode).sort()
     )
   })
 
