@@ -1,3 +1,15 @@
+6.2.0 / 2026-12-30
+------------------
+
+- Fixed a startup error with newer versions of `cheerio` by switching to
+  `htmlparser2` and `cheerio-select`.
+- `.add()` now throws a `TypeError` for invalid domains and aliases.
+- Fixed link expansion for `vurl.com`.
+- Deprecated `0rz.tw`, `chilp.it` and `tw.gs`.
+- Updated dependencies.
+- Publish to npm with provenance.
+
+
 6.1.0 / 2022-10-22
 ------------------
 
