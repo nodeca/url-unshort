@@ -75,6 +75,25 @@ describe('Expand', function () {
     assert.strictEqual(result, 'https://github.com/')
   })
 
+  it('should retry a failed DNS lookup and report the original error', async () => {
+    let attempts = 0
+    const instance = require('../')({
+      request: {
+        lookup (hostname, options, callback) {
+          attempts++
+          const error = Object.assign(new Error('DNS lookup failed'), { code: 'ENOTFOUND' })
+          setImmediate(callback, error)
+        }
+      }
+    })
+    instance.add('example.invalid')
+
+    await assert.rejects(instance.expand('http://example.invalid/'), {
+      name: 'UnshortError', code: 'EHTTP', message: /ENOTFOUND/
+    })
+    assert.strictEqual(attempts, 2)
+  })
+
   it('should expand url up to 3 levels', async () => {
     result = await uu.expand('http://example.org/loop2')
     assert.strictEqual(result, 'https://github.com/')
