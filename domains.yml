@@ -4,6 +4,8 @@
 
 - alturl.com
 - amzn.to
+# 2026.12.30 Public link creation is closed. Old links are being selectively restored.
+# Deprecate if no working links found.
 - bit.do
 - bit.ly:
     aliases: [ aaja.de, adct.me, archdai.ly, aspt.co, ccwc.me, crks.me,
@@ -12,6 +14,7 @@
       scr.bi, theatln.tc, tgr.ph, trib.in, utsd.us, yhoo.it ]
 - clck.ru
 - cort.as
+# 2026.12.30 Cloudflare returns HTTP 523 (Origin is unreachable) for the test link and homepage.
 - cutt.us
 - db.tt
 - fave.co
@@ -22,6 +25,7 @@
 - google.com:
     match: '^(https?:)//(www[.])?google([.]\w+)([.]\w+)?/'
 - is.gd
+# 2026.12.30 EHOSTUNREACH over both HTTP and HTTPS.
 - merky.de
 - notlong.com:
     match: '^(https?:)//[a-zA-Z0-9_-]+[.]notlong[.]com/'
@@ -30,13 +34,11 @@
 - shorl.com
 - smu.gs
 - t.co
-# 2016.07.13, Domain blacklisted by idiots from RKN. Viva Russia!
 - tiny.cc
 - tiny.pl
 - tinyurl.com
 - tmblr.co:
     aliases: [ tumblr.com ]
-# 2021.11.30 Unstable, but works.
 - url.ie
 - v.gd:
     link_selector: '.biglink'

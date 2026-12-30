@@ -1,4 +1,4 @@
-# In normal mode we run only the first test, to avoid unnecessary errors in CY.
+# In normal mode we run only the first test, to avoid unnecessary errors in CI.
 http://bit.ly/1gMSVzZ:          https://github.com/nodeca/url-unshort
 
 
