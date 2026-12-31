@@ -1,3 +1,9 @@
+6.2.1 / 2026-12-31
+------------------
+
+- Fixed a crash when retrying requests after connection errors.
+
+
 6.2.0 / 2026-12-30
 ------------------
 
