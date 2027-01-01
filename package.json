@@ -9,6 +9,16 @@
   ],
   "repository": "nodeca/url-unshort",
   "license": "MIT",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/puzrin"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/nodeca"
+    }
+  ],
   "scripts": {
     "lint": "eslint .",
     "test": "npm run lint && node --test",
